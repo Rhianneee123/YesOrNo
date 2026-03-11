@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Message</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* ===== Body & Background ===== */
+body {
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(-45deg,#ff6ec4,#7873f5,#42f5b3,#f5ec42);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    color:white;
+    transition:0.3s;
+}
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Screens */
+.screen{
+    background: rgba(0,0,0,0.6);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    max-width:700px;
+    backdrop-filter: blur(10px);
+    box-shadow:0 0 30px rgba(0,0,0,0.7);
+    transition:0.3s;
+}
+.hidden{display:none;}
+
+/* Buttons */
+button{
+    margin:10px;
+    padding:12px 28px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    text-shadow:0 0 4px rgba(0,0,0,0.3);
+}
+button:hover{
+    background:#ff2e55;
+    transform:scale(1.1) rotate(-2deg);
+    box-shadow:0 0 15px #ff4d6d;
+}
+
+/* Paragraph Confession */
+#confession{
+    margin-top:20px;
+    font-size:17px;
+    line-height:1.7;
+    white-space:pre-line;
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Hover highlights in confession (interactive kinder eggs) */
+.hover-highlight{
+    cursor:pointer;
+    color:#ffdf70;
+    transition:0.3s;
+}
+.hover-highlight:hover{
+    text-shadow:0 0 12px #fff;
+}
+
+/* Smooth paragraph animation (butter effect) */
+.fade-slide {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlideIn 1s forwards, glowText 2s infinite alternate;
+    animation-timing-function: ease-out;
+}
+@keyframes fadeSlideIn {
+    0% {opacity:0; transform:translateY(20px); text-shadow:0 0 0px #ff4d6d;}
+    100% {opacity:1; transform:translateY(0); text-shadow:0 0 12px #ff4d6d;}
+}
+@keyframes glowText {
+    0% {text-shadow:0 0 8px #ff4d6d;}
+    50% {text-shadow:0 0 20px #ff7b92;}
+    100% {text-shadow:0 0 8px #ff4d6d;}
+}
+
+/* Icons for "From Afar" */
+.icon{
+    margin:10px;
+    padding:20px;
+    background:linear-gradient(135deg,#ff6ec4,#7873f5);
+    border-radius:50%;
+    display:inline-block;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 8px rgba(255,255,255,0.6);
+    font-size:24px;
+}
+.icon:hover{
+    transform:scale(1.2) rotate(10deg);
+    box-shadow:0 0 20px #fff;
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    width:14px;
+    height:14px;
+    background:#ff4d6d;
+    transform:rotate(45deg);
+    animation:float 8s linear infinite;
+    pointer-events:none;
+    z-index:1;
+}
+.heart:before,.heart:after{
+    content:"";
+    position:absolute;
+    width:14px;
+    height:14px;
+    background:#ff4d6d;
+    border-radius:50%;
+}
+.heart:before{top:-7px;}
+.heart:after{left:-7px;}
+@keyframes float{
+    0%{transform:translateY(100vh) rotate(45deg);}
+    100%{transform:translateY(-10vh) rotate(45deg);}
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:#fff;
+    opacity:0.8;
+    pointer-events:none;
+    animation:confettiFall 1s linear forwards;
+    border-radius:50%;
+}
+@keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(300px) rotate(360deg);opacity:0;}
+}
+
+/* Headings */
+h2{
+    font-family:'Pacifico',cursive;
+    font-size:2em;
+    text-shadow:0 0 10px #fff;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts Background -->
+<script>
+for(let i=0;i<35;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(h);
+}
+
+function createHeartEffect(){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*90+"vw";
+    h.style.top=Math.random()*80+"vh";
+    h.style.width="12px"; h.style.height="12px";
+    document.body.appendChild(h);
+    setTimeout(()=>{h.remove()},2000);
+}
+
+function createConfetti(x,y){
+    for(let i=0;i<15;i++){
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=(x+Math.random()*20-10)+"px";
+        c.style.top=y+"px";
+        c.style.background=`hsl(${Math.random()*360},100%,75%)`;
+        document.body.appendChild(c);
+        setTimeout(()=>{c.remove()},1000);
+    }
+}
+</script>
+
+<!-- Intro Screen -->
+<div id="intro" class="screen">
+<h2>[Mini Website By Dev. Adrx]</h2>
+<p>Hello, Rhianne! Someone from your class has something to tell you!<3</p>
+<button onclick="startQualities()">Open Message</button>
+</div>
+
+<!-- Qualities Game -->
+<div id="qualities" class="screen hidden">
+<h2>Pick qualities you admire</h2>
+<p>Click on 3 qualities that describe you best:</p>
+<div>
+<button onclick="pickQuality('Leadership',event)">Leadership</button>
+<button onclick="pickQuality('Maturity',event)">Maturity</button>
+<button onclick="pickQuality('Kindness',event)">Kindness</button>
+<button onclick="pickQuality('Humor',event)">Humor</button>
+<button onclick="pickQuality('Patience',event)">Patience</button>
+</div>
+</div>
+
+<!-- Scenario Game -->
+<div id="scenario" class="screen hidden">
+<h2>Scenario..,</h2>
+<p>You're leading a group project. What would you do?</p>
+<div>
+<button onclick="chooseScenario('Do all the work myself',event)">Do all the work myself</button>
+<button onclick="chooseScenario('Guide everyone carefully',event)">Guide everyone carefully</button>
+<button onclick="chooseScenario('Let others decide',event)">Let others decide</button>
+</div>
+</div>
+
+<!-- From Afar Admiration -->
+<div id="afar" class="screen hidden">
+<h2>I admired you from afar :></h2>
+<p>Click each icon to reveal a secret message :P</p>
+<div id="afar-icons">
+<span class="icon" onclick="revealMessage(0,event)">💖</span>
+<span class="icon" onclick="revealMessage(1,event)">🌟</span>
+<span class="icon" onclick="revealMessage(2,event)">✨</span>
+<span class="icon" onclick="revealMessage(3,event)">💫</span>
+<span class="icon" onclick="revealMessage(4,event)">🌸</span>
+</div>
+<div id="messages"></div>
+</div>
+
+<!-- Final Confession -->
+<div id="final" class="screen hidden">
+<h2>Hello, Rhi! I hope you're doing well!</h2>
+<p id="confession"></p>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+<source src="daylight.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Full confession text split into interactive paragraphs
+const paragraphs = [
+  "Hola, Ciao, Konnichiwa!",
+  "I've been wanting to say this for a while but I never had the courage before.",
+  "One thing I admire about you is how mature you are. Such as in group activities, you naturally take the lead and guide everyone well.",
+  "But what made me appreciate you more isn't just your leadership. It's the way you act, your personality, how you treat people, and even the small imperfections that make you who you are.",
+  "Those things make you genuine and beautiful in your own way.",
+  "As time passed, I realized I started liking you.",
+  "Not just because of what you can do, but because of who you are.",
+  "I just wanted to be honest about how I feel.",
+  "No matter what your answer is, I will respect it."
+];
+
+let qualitiesPicked=[]; 
+let revealedCount=0;
+let paragraphIndex=0;
+
+// Start Qualities Mini-Game
+function startQualities(){
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("qualities").classList.remove("hidden");
+    let music=document.getElementById("music");
+    music.volume=0.8;
+    music.play().catch(e=>console.log(e));
+}
+
+// Pick Qualities
+function pickQuality(q,e){
+    if(!qualitiesPicked.includes(q)) qualitiesPicked.push(q);
+    createHeartEffect(); createConfetti(e.clientX,e.clientY);
+    if(qualitiesPicked.length>=3){
+        setTimeout(()=>{
+            document.getElementById("qualities").classList.add("hidden");
+            document.getElementById("scenario").classList.remove("hidden");
+        },500);
+    }
+}
+
+// Scenario Choice
+function chooseScenario(choice,e){
+    createHeartEffect(); createConfetti(e.clientX,e.clientY);
+    setTimeout(()=>{
+        document.getElementById("scenario").classList.add("hidden");
+        document.getElementById("afar").classList.remove("hidden");
+    },500);
+}
+
+// From Afar Messages
+const afarMessages=[
+"I noticed your kindness from afar.",
+"Your smile always brightens my day.",
+"I admire how mature you handle situations.",
+"You inspire me without knowing it.",
+"Your presence always makes things better."
+];
+
+function revealMessage(index,e){
+    if(document.getElementById("messages").innerHTML.includes(afarMessages[index])) return;
+    let msg=document.createElement("p");
+    msg.textContent=afarMessages[index];
+    msg.classList.add('hover-highlight'); // kinder egg interaction
+    document.getElementById("messages").appendChild(msg);
+    createHeartEffect(); createConfetti(e.clientX,e.clientY);
+    revealedCount++;
+    if(revealedCount>=5){
+        setTimeout(()=>{
+            document.getElementById("afar").classList.add("hidden");
+            document.getElementById("final").classList.remove("hidden");
+            showParagraph();
+        },700);
+    }
+}
+
+// Show paragraphs interactively with smooth animation
+function showParagraph(){
+    if(paragraphIndex < paragraphs.length){
+        let p = document.createElement('p');
+        p.innerHTML = paragraphs[paragraphIndex].replace(/(mature|lead|beautiful|admire)/gi,'<span class="hover-highlight">$1</span>');
+        p.classList.add('fade-slide');
+        document.getElementById('confession').appendChild(p);
+        paragraphIndex++;
+        setTimeout(showParagraph, 1400);
+    }
+}
+</script>
+</body>
+</html>
